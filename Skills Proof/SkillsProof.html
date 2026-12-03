@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skills Proof</title>
+<link rel="stylesheet" href="SkillsProof.css">
+</head>
+<body>
+<header>
+  <h1>Skills Proof</h1>
+  <p class="sub">Don’t just claim a skill. Show proof anyone can check.</p>
+</header>
+<nav>
+  <a href="#wall">My proofs</a><a href="#add">Add proof</a><a href="#share">Share</a><a href="#check">Check a profile</a>
+</nav>
+<main>
+
+<section data-view="wall">
+  <div class="card">
+    <label for="pname">Your name</label><input id="pname" placeholder="Your full name">
+    <label for="pline">Headline</label><input id="pline" placeholder="e.g. Food safety and QA professional">
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="card">
+    <div class="row"><h2 style="margin:0">Proof wall</h2>
+      <select id="skillFilter" aria-label="Filter by skill"></select></div>
+    <div id="wallList"></div>
+  </div>
+</section>
+
+<section data-view="add" hidden>
+  <div class="card">
+    <h2>Add a proof</h2>
+    <label for="type">Type</label>
+    <select id="type"><option>Certificate</option><option>Project</option><option>Work experience</option><option>Training</option></select>
+    <label for="name">Title</label><input id="name" placeholder="e.g. HACCP Certificate">
+    <label for="issuer">Issuer or where it was done</label><input id="issuer" placeholder="e.g. FAO, or my own project">
+    <label for="skill">Main skill</label><input id="skill" placeholder="e.g. Food safety">
+    <label for="date">Date</label><input id="date" type="date">
+    <label for="proof">Proof link (https only)</label><input id="proof" placeholder="https://…">
+    <button id="addBtn">Add proof</button>
+    <p class="muted" id="addMsg"></p>
+  </div>
+</section>
+
+<section data-view="share" hidden>
+  <div class="card">
+    <h2>Share your profile</h2>
+    <p class="muted">Copy this code and send it to an employer. They paste it into “Check a profile” to see your proofs and test whether anything was edited.</p>
+    <textarea id="shareCode" readonly></textarea>
+    <button id="copyCode">Copy code</button>
+  </div>
+</section>
+
+<section data-view="check" hidden>
+  <div class="card">
+    <h2>Check a profile</h2>
+    <label for="codeIn">Paste a profile code</label>
+    <textarea id="codeIn"></textarea>
+    <button id="checkBtn">Check</button>
+  </div>
+  <div class="card" id="checkOut" hidden></div>
+  <p class="muted">A matching fingerprint shows an entry was not edited after it was created. The real proof is the issuer’s link, so always open it.</p>
+</section>
+
+</main>
+<script src="SkillsProof.js"></script>
+</body>
+</html>
